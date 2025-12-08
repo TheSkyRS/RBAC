@@ -29,6 +29,7 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["ETag", "Location"],
 )
 
 MS1_BASE_URL = os.environ.get("MS1_BASE_URL")
