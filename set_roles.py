@@ -21,4 +21,4 @@ def set_user_roles_by_email(email: str, roles):
 
 if __name__ == "__main__":
   # this is for custom JWT token, set roles for google email
-  set_user_roles_by_email("yl5763@columbia.edu", ["ms1admin"])
+  set_user_roles_by_email("yl5763@columbia.edu", ["ms1admin", "ms2admin", "ms3admin"])

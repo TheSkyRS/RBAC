@@ -8,11 +8,27 @@ from typing import Dict, List
 import httpx
 from fastapi import FastAPI, Request, Header, HTTPException
 from fastapi.responses import Response
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(
     title="RBAC Proxy Service",
     description="Proxy + Role-based access control for MS1/MS2/MS3",
     version="1.0.0",
+)
+
+origins = [
+    "http://localhost:5173",
+    "https://storage.googleapis.com",
+    "https://cloud-computing-478420-frontend.storage.googleapis.com",
+    "https://storage.googleapis.com/cloud-computing-478420-frontend",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 MS1_BASE_URL = os.environ.get("MS1_BASE_URL")

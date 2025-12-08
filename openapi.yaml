@@ -12,6 +12,22 @@ produces:
 
 paths:
   /ms1/{path=**}:
+    options:
+      summary: CORS preflight to MS1 (through RBAC Proxy)
+      operationId: ms1ProxyOptions
+      x-google-backend:
+        address: https://rbac-service-730071231868.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      # no need Firebase JWT
+      security: []
+      parameters:
+        - name: path
+          in: path
+          required: true
+          type: string
+      responses:
+        "204":
+          description: "CORS preflight response"
     get:
       summary: Proxy GET to MS1 (through RBAC Proxy)
       operationId: ms1ProxyGet
@@ -78,6 +94,22 @@ paths:
           description: OK
 
   /ms2/{path=**}:
+    options:
+      summary: CORS preflight to MS2 (through RBAC Proxy)
+      operationId: ms2ProxyOptions
+      x-google-backend:
+        address: https://rbac-service-730071231868.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      # no need Firebase JWT
+      security: []
+      parameters:
+        - name: path
+          in: path
+          required: true
+          type: string
+      responses:
+        "204":
+          description: "CORS preflight response"
     get:
       summary: Proxy GET to MS2 (through RBAC Proxy)
       operationId: ms2ProxyGet
@@ -144,6 +176,22 @@ paths:
           description: OK
 
   /ms3/{path=**}:
+    options:
+      summary: CORS preflight to MS3 (through RBAC Proxy)
+      operationId: ms3ProxyOptions
+      x-google-backend:
+        address: https://rbac-service-730071231868.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      # no need Firebase JWT
+      security: []
+      parameters:
+        - name: path
+          in: path
+          required: true
+          type: string
+      responses:
+        "204":
+          description: "CORS preflight response"
     get:
       summary: Proxy GET to MS3 (through RBAC Proxy)
       operationId: ms3ProxyGet
